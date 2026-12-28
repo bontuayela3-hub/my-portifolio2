@@ -1,42 +1,44 @@
 :root {
-  --bg: #050510;
-  --bg-hero: #050510;
-  --bg-card: #0F1221;
-  --bg-card-surface: rgba(15, 18, 33, 0.9);
-  --bg-elevated: #13172E;
-  --bg-nav: rgba(5, 5, 16, 0.78);
-  --bg-nav-scrolled: rgba(5, 5, 16, 0.92);
-  --bg-footer: rgba(15, 18, 33, 0.7);
-  --bg-input: #13172E;
+  --bg: #04141a;
+  --bg-hero: transparent;
+  --bg-card: #082029;
+  --bg-card-surface: rgba(8, 32, 41, 0.88);
+  --bg-elevated: #082029;
+  --bg-nav: rgba(4, 20, 26, 0.78);
+  --bg-nav-scrolled: rgba(4, 20, 26, 0.9);
+  --bg-footer: rgba(4, 20, 26, 0.65);
+  --bg-input: #082029;
 
-  --border-input: #2D2B6B;
-  --border: rgba(45, 43, 107, 0.85);
-  --border-subtle: rgba(56, 189, 248, 0.14);
-  --border-strong: rgba(56, 189, 248, 0.38);
+  --border-input: #155e6e;
+  --border: #155e6e;
+  --border-subtle: rgba(21, 94, 110, 0.55);
+  --border-strong: #22d3ee;
 
-  --accent-purple: #7C3AED;
-  --accent-purple-hover: #8B5CF6;
-  --accent-cyan: #38BDF8;
-  --accent-gradient: linear-gradient(135deg, #7C3AED 0%, #38BDF8 100%);
-  --accent-gradient-horizontal: linear-gradient(90deg, #7C3AED 0%, #38BDF8 100%);
+  --accent-purple: #a78bfa;
+  --accent-purple-hover: #22d3ee;
+  --accent-cyan: #22d3ee;
+  --accent-blue: #60a5fa;
+  --accent-pink: #f472b6;
+  --accent-gradient: linear-gradient(135deg, #22d3ee 0%, #60a5fa 50%, #a78bfa 100%);
+  --accent-gradient-horizontal: linear-gradient(90deg, #22d3ee 0%, #a78bfa 100%);
 
-  --badge-bg: #0A2E1D;
-  --badge-text: #22C55E;
-  --badge-border: rgba(34, 197, 94, 0.34);
+  --badge-bg: rgba(244, 114, 182, 0.12);
+  --badge-text: #f472b6;
+  --badge-border: rgba(244, 114, 182, 0.42);
 
-  --glow-purple: 0 8px 24px rgba(124, 58, 237, 0.38);
-  --glow-purple-lg: 0 12px 32px rgba(124, 58, 237, 0.48), 0 0 16px rgba(56, 189, 248, 0.22);
-  --glow-cyan: 0 0 18px rgba(56, 189, 248, 0.24);
-  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.38);
-  --shadow-card-hover: 0 18px 42px rgba(0, 0, 0, 0.48), 0 0 24px rgba(124, 58, 237, 0.22);
+  --glow-purple: 0 6px 20px rgba(96, 165, 250, 0.28);
+  --glow-purple-lg: 0 10px 26px rgba(34, 211, 238, 0.34);
+  --glow-cyan: 0 0 16px rgba(34, 211, 238, 0.26);
+  --shadow-card: 0 10px 28px rgba(4, 20, 26, 0.42);
+  --shadow-card-hover: 0 16px 36px rgba(4, 20, 26, 0.52), 0 0 20px rgba(34, 211, 238, 0.18);
 
-  --text-primary: #FFFFFF;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  --text-primary: #22d3ee;
+  --text-secondary: #b6d3da;
+  --text-muted: #b6d3da;
 
-  --hero-fade-bg: #050510;
-  --ambient-purple: rgba(124, 58, 237, 0.14);
-  --ambient-cyan: rgba(56, 189, 248, 0.1);
+  --hero-fade-bg: transparent;
+  --ambient-purple: transparent;
+  --ambient-cyan: transparent;
 
   --radius-sm: 12px;
   --radius-md: 16px;
@@ -131,19 +133,6 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Static ambient background layer — avoids background-attachment: fixed repaint jank */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background-image:
-    radial-gradient(620px circle at 10% 8%, var(--ambient-purple), transparent 60%),
-    radial-gradient(520px circle at 90% 24%, var(--ambient-cyan), transparent 58%),
-    radial-gradient(560px circle at 50% 82%, var(--ambient-purple), transparent 62%);
-}
-
 img {
   display: block;
   max-width: 100%;
@@ -162,6 +151,6 @@ textarea {
 }
 
 ::selection {
-  background-color: rgba(124, 58, 237, 0.42);
-  color: #FFFFFF;
+  background-color: rgba(34, 211, 238, 0.32);
+  color: #04141a;
 }
