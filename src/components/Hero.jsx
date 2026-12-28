@@ -1,11 +1,34 @@
+import { useState, useEffect } from 'react';
 import { portfolioData } from '../data/portfolioData';
 import { ArrowUpRightIcon } from './Icons';
 
+const TYPED_TEXT = "I'm a software engineering student at Jimma University.";
+
 export default function Hero() {
   const { brand } = portfolioData;
-  const nameParts = brand.name.split(' ');
-  const firstName = nameParts[0];
-  const lastName = nameParts.slice(1).join(' ');
+  const [displayedText, setDisplayedText] = useState('');
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced) {
+      setDisplayedText(TYPED_TEXT);
+      return;
+    }
+
+    let index = 0;
+    const timer = setInterval(() => {
+      index += 1;
+      setDisplayedText(TYPED_TEXT.slice(0, index));
+      if (index >= TYPED_TEXT.length) {
+        clearInterval(timer);
+      }
+    }, 45);
+
+    return () => clearInterval(timer);
+  }, []);
 
   return (
     <section id="home" className="hero">
@@ -28,14 +51,17 @@ export default function Hero() {
       <div className="container hero__content">
         <div className="hero__text">
           <h1 className="hero__title">
-            <span className="hero__hello">Hello.</span>
+            <span className="hero__hello">Hello</span>
             <span className="hero__name">
-              <span className="hero__first">{firstName}</span>{' '}
-              <span className="hero__last">{lastName}</span>
+              <span className="hero__first">I am Bontu</span>{' '}
+              <span className="hero__last">Ayela</span>
             </span>
           </h1>
 
-          <p className="hero__subtitle">{brand.roleLine}</p>
+          <p className="hero__subtitle" aria-label={TYPED_TEXT}>
+            <span>{displayedText}</span>
+            <span className="typing-cursor" aria-hidden="true" />
+          </p>
 
           <p className="hero__description">{brand.tagline}</p>
 
