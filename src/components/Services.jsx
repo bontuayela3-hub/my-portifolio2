@@ -1,7 +1,22 @@
 import { portfolioData } from '../data/portfolioData';
-import { DatabaseIcon, CodeIcon, LayersIcon, TechBadgeIcon } from './Icons';
+import {
+  GlobeIcon,
+  CodeIcon,
+  ServerIcon,
+  DatabaseIcon,
+  LayersIcon,
+  WrenchIcon,
+  TechBadgeIcon,
+} from './Icons';
 
-const SERVICE_ICONS = [DatabaseIcon, CodeIcon, LayersIcon];
+const SERVICE_ICONS = [
+  GlobeIcon,
+  CodeIcon,
+  ServerIcon,
+  DatabaseIcon,
+  LayersIcon,
+  WrenchIcon,
+];
 
 export default function Services() {
   const { services } = portfolioData;
@@ -25,7 +40,7 @@ export default function Services() {
                 key={item.number}
                 className="service-card"
                 data-reveal
-                style={{ transitionDelay: `${index * 90}ms` }}
+                style={{ transitionDelay: `${(index % 3) * 80}ms` }}
               >
                 <div className="service-card__top">
                   <span className="service-card__icon" aria-hidden="true">
@@ -35,14 +50,16 @@ export default function Services() {
                 </div>
                 <h3 className="service-card__title">{item.title}</h3>
                 <p className="service-card__desc">{item.description}</p>
-                <div className="tag-list">
-                  {item.tags.map((tag) => (
-                    <span key={tag} className="tag tag--with-icon">
-                      <TechBadgeIcon name={tag} size="sm" />
-                      <span>{tag}</span>
-                    </span>
-                  ))}
-                </div>
+                {item.tags.length > 0 && (
+                  <div className="tag-list">
+                    {item.tags.map((tag) => (
+                      <span key={tag} className="tag tag--with-icon">
+                        <TechBadgeIcon name={tag} size="sm" />
+                        <span>{tag}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
               </article>
             );
           })}
