@@ -13,7 +13,48 @@
 
 /* ========== LAYOUT UTILITIES ========== */
 .app {
+  position: relative;
   min-height: 100vh;
+}
+
+.app > main,
+.app > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== FIXED VIDEO BACKGROUND ========== */
+.video-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #04141a;
+}
+
+.video-bg__fallback,
+.video-bg__video,
+.video-bg__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.video-bg__fallback {
+  z-index: 0;
+}
+
+.video-bg__video,
+.video-bg__canvas {
+  z-index: 1;
+}
+
+[data-theme='light'] .video-bg {
+  display: none;
 }
 
 .container {
@@ -2211,6 +2252,324 @@ a.about__meta-item:hover {
       transparent 65%,
       rgba(250, 250, 249, 0.85) 88%,
       #FAFAF9 100%
+    );
+  }
+}
+
+/* ========== VIDEO BACKGROUND & CYAN/BLUE/VIOLET/PINK THEME (DARK MODE) ========== */
+:root:not([data-theme='light']) body,
+:root:not([data-theme='light']) .app,
+:root:not([data-theme='light']) .section,
+:root:not([data-theme='light']) .hero {
+  background-color: transparent;
+}
+
+:root:not([data-theme='light']) html {
+  background-color: #04141a;
+}
+
+/* Keep video clearly visible without heavy dark overlay */
+:root:not([data-theme='light']) .hero__overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(4, 20, 26, 0.36) 0%,
+    rgba(4, 20, 26, 0.14) 36%,
+    transparent 65%
+  );
+}
+
+/* Hide extra floating decorative dots in dark mode so only video/fallback dots show */
+:root:not([data-theme='light']) .hero__orb,
+:root:not([data-theme='light']) .hero__ring {
+  display: none;
+}
+
+/* Navbar */
+:root:not([data-theme='light']) .navbar {
+  background-color: rgba(4, 20, 26, 0.72);
+  border-bottom-color: #155e6e;
+}
+
+:root:not([data-theme='light']) .navbar--scrolled {
+  background-color: rgba(4, 20, 26, 0.86);
+  border-bottom-color: #155e6e;
+}
+
+:root:not([data-theme='light']) .navbar__badge {
+  background: #082029;
+  border: 1px solid #155e6e;
+  color: #22d3ee;
+  box-shadow: none;
+}
+
+:root:not([data-theme='light']) .navbar__name {
+  color: #22d3ee;
+}
+
+:root:not([data-theme='light']) .navbar__nav {
+  background-color: rgba(8, 32, 41, 0.78);
+  border-color: #155e6e;
+}
+
+:root:not([data-theme='light']) .navbar__link {
+  color: #b6d3da;
+}
+
+:root:not([data-theme='light']) .navbar__link:hover {
+  color: #22d3ee;
+  background-color: rgba(34, 211, 238, 0.1);
+}
+
+:root:not([data-theme='light']) .navbar__link--active {
+  background: #60a5fa;
+  color: #04141a;
+  box-shadow: none;
+}
+
+:root:not([data-theme='light']) .navbar__theme-btn,
+:root:not([data-theme='light']) .navbar__toggle {
+  background-color: #082029;
+  border-color: #155e6e;
+  color: #22d3ee;
+}
+
+:root:not([data-theme='light']) .navbar__mobile {
+  background-color: #082029;
+  border-bottom-color: #155e6e;
+}
+
+:root:not([data-theme='light']) .navbar__mobile-link {
+  color: #b6d3da;
+}
+
+:root:not([data-theme='light']) .navbar__mobile-link--active {
+  background: #60a5fa;
+  color: #04141a;
+}
+
+/* Borders */
+:root:not([data-theme='light']) .section--bordered,
+:root:not([data-theme='light']) .hero__meta,
+:root:not([data-theme='light']) .about__fact,
+:root:not([data-theme='light']) .study__course,
+:root:not([data-theme='light']) .contact-card__header,
+:root:not([data-theme='light']) .footer,
+:root:not([data-theme='light']) .footer__top {
+  border-color: #155e6e;
+}
+
+/* Cards & elevated boxes */
+:root:not([data-theme='light']) .about__block,
+:root:not([data-theme='light']) .about__facts,
+:root:not([data-theme='light']) .service-card,
+:root:not([data-theme='light']) .stack__cell,
+:root:not([data-theme='light']) .project-row,
+:root:not([data-theme='light']) .study__left,
+:root:not([data-theme='light']) .study__right,
+:root:not([data-theme='light']) .contact-card,
+:root:not([data-theme='light']) .contact-link-card,
+:root:not([data-theme='light']) .copy-btn,
+:root:not([data-theme='light']) .about__meta-item,
+:root:not([data-theme='light']) .work__all-link,
+:root:not([data-theme='light']) .project-row__frame,
+:root:not([data-theme='light']) .project-row__coming-soon {
+  background: rgba(8, 32, 41, 0.88);
+  border: 1px solid #155e6e;
+  box-shadow: 0 10px 28px rgba(4, 20, 26, 0.36);
+}
+
+:root:not([data-theme='light']) .about__block:hover,
+:root:not([data-theme='light']) .service-card:hover,
+:root:not([data-theme='light']) .stack__cell:hover,
+:root:not([data-theme='light']) .project-row:hover,
+:root:not([data-theme='light']) .contact-link-card:hover,
+:root:not([data-theme='light']) .copy-btn:hover,
+:root:not([data-theme='light']) .work__all-link:hover,
+:root:not([data-theme='light']) a.about__meta-item:hover {
+  border-color: #22d3ee;
+  box-shadow: 0 14px 32px rgba(4, 20, 26, 0.45), 0 0 16px rgba(34, 211, 238, 0.16);
+}
+
+:root:not([data-theme='light']) .contact-card__header {
+  background-color: rgba(4, 20, 26, 0.55);
+  color: #b6d3da;
+}
+
+/* Headings & name (#22d3ee) */
+:root:not([data-theme='light']) .hero__hello,
+:root:not([data-theme='light']) .hero__name,
+:root:not([data-theme='light']) .hero__first,
+:root:not([data-theme='light']) .hero__last,
+:root:not([data-theme='light']) .section-title,
+:root:not([data-theme='light']) .about__heading,
+:root:not([data-theme='light']) .about__block-title,
+:root:not([data-theme='light']) .service-card__title,
+:root:not([data-theme='light']) .study__title,
+:root:not([data-theme='light']) .contact__title,
+:root:not([data-theme='light']) .footer__name {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #22d3ee;
+}
+
+/* Small section labels, project titles, tagline & highlights (#a78bfa) */
+:root:not([data-theme='light']) .eyebrow,
+:root:not([data-theme='light']) .hero__subtitle,
+:root:not([data-theme='light']) .project-row__title,
+:root:not([data-theme='light']) .stack__category,
+:root:not([data-theme='light']) .study__coursework-label,
+:root:not([data-theme='light']) .about__fact-label,
+:root:not([data-theme='light']) .project-row__num,
+:root:not([data-theme='light']) .service-card__number,
+:root:not([data-theme='light']) .stack__number,
+:root:not([data-theme='light']) .study__course-num {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #a78bfa;
+}
+
+:root:not([data-theme='light']) .typing-cursor,
+:root:not([data-theme='light']) .about__accent-line,
+:root:not([data-theme='light']) .project-row__line,
+:root:not([data-theme='light']) .feature-dot {
+  background: #a78bfa;
+  box-shadow: none;
+}
+
+/* Body text (#b6d3da) */
+:root:not([data-theme='light']) .hero__description,
+:root:not([data-theme='light']) .hero__location,
+:root:not([data-theme='light']) .section-header__desc,
+:root:not([data-theme='light']) .about__block-body,
+:root:not([data-theme='light']) .about__fact-value,
+:root:not([data-theme='light']) .about__meta-item,
+:root:not([data-theme='light']) .service-card__desc,
+:root:not([data-theme='light']) .stack__name,
+:root:not([data-theme='light']) .project-row__type,
+:root:not([data-theme='light']) .project-row__desc,
+:root:not([data-theme='light']) .project-row__feature,
+:root:not([data-theme='light']) .project-row__coming-soon,
+:root:not([data-theme='light']) .study__desc,
+:root:not([data-theme='light']) .study__meta-item,
+:root:not([data-theme='light']) .study__course-name,
+:root:not([data-theme='light']) .contact__desc,
+:root:not([data-theme='light']) .contact-link-card,
+:root:not([data-theme='light']) .form-label,
+:root:not([data-theme='light']) .footer__subtitle,
+:root:not([data-theme='light']) .footer__link,
+:root:not([data-theme='light']) .footer__bottom {
+  color: #b6d3da;
+}
+
+/* Small status details only (#f472b6) */
+:root:not([data-theme='light']) .status-dot {
+  background-color: #f472b6;
+  box-shadow: 0 0 8px rgba(244, 114, 182, 0.7);
+}
+
+:root:not([data-theme='light']) .hero__status,
+:root:not([data-theme='light']) .study__degree,
+:root:not([data-theme='light']) .form-feedback--success {
+  color: #f472b6;
+  background-color: rgba(244, 114, 182, 0.12);
+  border-color: rgba(244, 114, 182, 0.42);
+}
+
+/* Service icons & tags & skill bars */
+:root:not([data-theme='light']) .service-card__icon {
+  background: #082029;
+  border: 1px solid #155e6e;
+  color: #22d3ee;
+  box-shadow: none;
+}
+
+:root:not([data-theme='light']) .tag {
+  background-color: #082029;
+  border-color: #155e6e;
+  color: #a78bfa;
+}
+
+:root:not([data-theme='light']) .skill-bars__segment {
+  background-color: rgba(21, 94, 110, 0.45);
+  border-color: #155e6e;
+}
+
+:root:not([data-theme='light']) .skill-bars__segment--filled {
+  background: #22d3ee;
+  border-color: #22d3ee;
+}
+
+/* Inputs */
+:root:not([data-theme='light']) .form-input {
+  background-color: #082029;
+  border-color: #155e6e;
+  color: #b6d3da;
+}
+
+:root:not([data-theme='light']) .form-input::placeholder {
+  color: rgba(182, 211, 218, 0.55);
+}
+
+:root:not([data-theme='light']) .form-input:focus {
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+}
+
+:root:not([data-theme='light']) .copy-btn--copied {
+  color: #f472b6;
+  border-color: rgba(244, 114, 182, 0.55);
+  background-color: rgba(244, 114, 182, 0.12);
+}
+
+/* Buttons (colors only — size, text, position unchanged) */
+:root:not([data-theme='light']) .btn--primary {
+  background: #60a5fa;
+  color: #04141a;
+  border-color: #60a5fa;
+  box-shadow: none;
+}
+
+:root:not([data-theme='light']) .btn--primary:hover {
+  background: #22d3ee;
+  border-color: #22d3ee;
+  color: #04141a;
+  box-shadow: none;
+}
+
+:root:not([data-theme='light']) .btn--outline {
+  background: transparent;
+  border-color: #22d3ee;
+  color: #22d3ee;
+  box-shadow: none;
+}
+
+:root:not([data-theme='light']) .btn--outline:hover {
+  background: #22d3ee;
+  border-color: #22d3ee;
+  color: #04141a;
+  box-shadow: none;
+}
+
+/* Footer transparent so video shows behind it */
+:root:not([data-theme='light']) .footer {
+  background-color: rgba(4, 20, 26, 0.55);
+}
+
+:root:not([data-theme='light']) .footer__link:hover {
+  color: #22d3ee;
+  border-color: #22d3ee;
+  background-color: transparent;
+}
+
+@media (max-width: 820px) {
+  :root:not([data-theme='light']) .hero__overlay {
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent 60%,
+      rgba(4, 20, 26, 0.35) 100%
     );
   }
 }

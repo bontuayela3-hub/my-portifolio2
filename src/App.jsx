@@ -7,6 +7,7 @@ import Work from './components/Work';
 import Study from './components/Study';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import VideoBackground from './components/VideoBackground';
 import { useReveal } from './hooks/useReveal';
 import './App.css';
 
@@ -15,6 +16,7 @@ export default function App() {
 
   return (
     <div className="app">
+      <VideoBackground />
       <Navbar />
       <main>
         <Hero />
