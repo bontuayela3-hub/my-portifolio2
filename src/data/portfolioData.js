@@ -29,7 +29,7 @@ export const portfolioData = {
   about: {
     eyebrow: '01 / ABOUT',
     heading:
-      "Hello, I'm Bontu a Software Engineering student at Jimma University passionate about web development and technology.",
+      " I'm Bontu, a Software Engineering student at Jimma University, passionate about web development, technology and computer security.   I want to build applications that work well and keep people's data safe.",
     blocks: [
       {
         emoji: '🌐',
@@ -54,30 +54,51 @@ export const portfolioData = {
 
   services: {
     eyebrow: '02 / SERVICES',
-    heading: 'What I can build for you',
+    heading: 'What Can I Build for You?',
     description:
-      'Small, focused work, delivered cleanly. Most projects start as a conversation about what you actually need, not what a template offers.',
+      'I build modern, responsive, and user-friendly web applications that solve real-world problems. From attractive user interfaces to functional backend systems, I focus on creating reliable, accessible, and practical digital experiences.',
     items: [
       {
         number: '01',
-        title: 'Backend & database work',
+        title: 'Web Development',
         description:
-          'Data models, records and the server-side logic behind an app: users, content, authentication. Built in Laravel with a MySQL database, kept small enough to understand.',
-        tags: ['LARAVEL', 'MYSQL'],
+          'Responsive and modern websites that work smoothly across desktops, tablets, and mobile devices.',
+        tags: [],
       },
       {
         number: '02',
-        title: 'REST APIs',
+        title: 'Frontend Development',
         description:
-          'Well-structured endpoints that connect your app or website to its data, with clear naming and responses your front end can rely on.',
-        tags: ['PHP', 'REST'],
+          'Clean, interactive, and engaging user interfaces using React, JavaScript, HTML, CSS, and Tailwind CSS.',
+        tags: [],
       },
       {
         number: '03',
-        title: 'Full-stack websites',
+        title: 'Backend Development',
         description:
-          'The whole thing, end to end: a clean interface plus the backend that stores what people send you, so your site does more than sit there.',
-        tags: ['LARAVEL', 'REACT'],
+          'Server-side functionality, application logic, authentication, and API integration to make applications work effectively.',
+        tags: [],
+      },
+      {
+        number: '04',
+        title: 'Database Management',
+        description:
+          'Organized and reliable database solutions for storing, managing, and retrieving application data.',
+        tags: [],
+      },
+      {
+        number: '05',
+        title: 'Full-Stack Applications',
+        description:
+          'Complete web applications that connect intuitive frontend experiences with functional backend systems and databases.',
+        tags: [],
+      },
+      {
+        number: '06',
+        title: 'Website Improvements',
+        description:
+          'Improving existing websites through responsive design, better usability, performance optimization, and cleaner interfaces.',
+        tags: [],
       },
     ],
   },
@@ -92,7 +113,6 @@ export const portfolioData = {
         number: '01',
         title: 'BACKEND',
         skills: [
-          { name: 'Laravel', level: 3 },
           { name: 'PHP', level: 3 },
           { name: 'MySQL', level: 3 },
           { name: 'REST APIs', level: 3 },
